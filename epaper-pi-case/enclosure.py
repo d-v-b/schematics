@@ -21,6 +21,10 @@ the back. No supports needed.
 Coordinates (mm), looking at the screen: x to the right with x=0 at the HAT's
 ribbon-cable edge, y up with y=0 at the HAT edge away from the 40-pin socket,
 z away from the viewer with z=0 at the case's front face.
+
+That frame is left-handed: in a slicer (right-handed), a part modelled in it
+comes out as its mirror image. print_pose() mirrors the front and back in x
+before they are written, so the printed parts are the right way round.
 """
 
 from __future__ import annotations
@@ -416,10 +420,18 @@ def write_stl(m: Manifold, path: Path) -> None:
         f.write(rec.tobytes())
 
 
+def to_right_handed(m: Manifold) -> Manifold:
+    """Mirror a part from the model's left-handed frame (see the module notes)
+    into a right-handed one, in place about the case's centre line."""
+    return m.mirror((1, 0, 0)).translate((2 * CX, 0, 0))
+
+
 def print_pose(parts: dict[str, Manifold]) -> dict[str, Manifold]:
-    """Orient each part flat on the bed, starting at z=0."""
-    back_flipped = parts["back"].rotate((180, 0, 0)).translate((0, 0, DEPTH))
-    return {"front": parts["front"], "back": back_flipped, "foot": parts["foot"]}
+    """Orient each part flat on the bed, starting at z=0, in right-handed
+    coordinates. The foot is symmetric in x, so it needs no mirroring."""
+    front_ = to_right_handed(parts["front"])
+    back_flipped = to_right_handed(parts["back"]).rotate((180, 0, 0)).translate((0, 0, DEPTH))
+    return {"front": front_, "back": back_flipped, "foot": parts["foot"]}
 
 
 def foot_to_case(m: Manifold, x_right: float) -> Manifold:
