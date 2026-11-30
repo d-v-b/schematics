@@ -14,3 +14,4 @@ This repository contains models / plans for physical things. Likely stuff I need
 - [`cam-anchor/`](cam-anchor/): a trigger-released, four-cam anchor that sets itself in the 80 mm gap between ceiling beams and holds a hanging load.
 - [`plant-pot-base/`](plant-pot-base/): bases for plant pots whose rim rises and falls in gentle waves: a 7 cm one, and a 15 cm one with a rippled floor that lets water stand under the pot and dry.
 - [`light-diffuser/`](light-diffuser/): a thin tube, open at both ends, that stands over a spherical lamp, its wall rippling in flutes that sway from side to side.
+- [`epaper-pi-case/`](epaper-pi-case/): a case for a Raspberry Pi Zero WH with a Waveshare 3.7" e-Paper HAT, which stands on two feet or hangs on a wall.
