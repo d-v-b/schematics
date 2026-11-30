@@ -2,13 +2,24 @@
 
 A case for the Raspberry Pi Zero WH with the Waveshare 3.7" e-Paper HAT stacked on it. The screen faces forward behind a bezel, and the Pi hangs behind the screen inside the back shell. The case stands on two feet or hangs on a wall.
 
-Outside size: 110 × 71 × 27 mm.
+Outside size: 110 × 71 × 32.4 mm.
 
 ![preview](preview.png)
 
-## Before you print: measure one thing
+## Before you print: check the measurements
 
-The model assumes the HAT is **2.6 mm thick at its edge**, measured from the front of the glass to the back of the circuit board, beside the screen. Waveshare doesn't publish this number. Check it with calipers. If it's different, change `PANEL_STACK` in `enclosure.py` (the HAT thickness minus 1.6) and rebuild.
+The model is built around measurements of the assembled screen and Pi:
+
+| Setting in `enclosure.py` | Value | What it is |
+|---|---|---|
+| `HAT_DEPTH` | 16 mm (measured) | glass front to the top of the HAT's 40-pin socket. This HAT has a tall socket, about 13.4 mm. |
+| `STACK_DEPTH` | 22.4 mm (measured) | glass front to the tips of the header pins sticking out the back of the Pi |
+| `PI_BOTTOM_PARTS` | 2.0 mm (measured) | how far those pins stick out behind the Pi's board |
+| `PANEL_STACK` | 1.0 mm (**estimate**) | the HAT's thickness at its edge beside the screen, minus 1.6 mm for the circuit board. That makes the edge 2.6 mm, front of the glass to back of the board. |
+
+`PANEL_STACK` is still a guess, because Waveshare doesn't publish it. Check the edge thickness with calipers. If any number is different, change the setting and rebuild. The fit check allows 0.5 mm either way on the Pi's position.
+
+The fit check also works out the heights that weren't measured directly: the socket (about 13.4 mm), and the gap between the socket and the Pi's header (about 0.5 mm, because the Pi isn't pushed fully home). It fails if either is outside a plausible range, or if the pin length is, which catches a mistyped measurement. If that happens, re-measure rather than adjusting the numbers until it passes.
 
 ## Files
 
@@ -24,7 +35,7 @@ No supports needed. Suggested settings: PLA or PETG, 0.2 mm layers, 3 walls, 20 
 
 ## You also need
 
-- 4 × M2.5 × 10 mm pan-head screws (self-tapping into the plastic). Drive them with a slim screwdriver (shaft under 4.5 mm) or a 2 mm hex key, since the heads sit 14 mm deep.
+- 4 × M2.5 × 10 mm pan-head screws (self-tapping into the plastic). The heads sit 21 mm deep in 5.6 mm holes, so use a screwdriver with a slim shaft (under 4.5 mm) at least 25 mm long, or the long arm of a hex key that fits your screw heads (1.5 mm for M2.5 hex-drive pan heads).
 - 4 small pieces of 1 mm foam tape (about 2 × 3 mm, trimmed to fit the pad), one on each corner pad inside the back shell. The foam holds the screen gently against the bezel. Don't leave it out, and don't swap it for anything hard: the pads press through the board onto the glass corners.
 - A micro-USB power cable. A straight plug with a body up to 11 × 7 mm fits.
 - For wall hanging: two screws with pan heads up to 7.5 mm across and 2.6 mm tall (a 3.5 mm pan-head screw is typical). Set them **56 mm apart** and level. Leave the underside of each head 2.2–2.7 mm off the wall.
@@ -37,7 +48,9 @@ No supports needed. Suggested settings: PLA or PETG, 0.2 mm layers, 3 walls, 20 
 4. Stick the foam squares on the four corner pads, then put the back shell on and drive the 4 screws until they're just snug. The foam does the clamping, so don't crank them.
 5. Stand it in the feet, or hang it on the wall screws: drop the case over the heads and slide it down.
 
-The cable leaves through the bottom. On the feet it hangs between them with about 16 mm to curve away.
+The 40-pin socket alone holds the Pi; nothing screws it down. The four small posts in the back shell stop about 1.5 mm short of the solid rings around the Pi's mounting holes. They only catch the Pi if it is pushed back or works loose from the socket. They are not meant to go through the holes.
+
+The cable leaves through the bottom. On the feet it hangs between them with at least 15 mm to curve away (the fit check holds it to that).
 
 ## Changing the design
 

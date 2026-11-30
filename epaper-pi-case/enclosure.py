@@ -53,17 +53,23 @@ PANEL_STACK = 1.0             # glass (0.78 per spec) + tape in front of the PCB
 ACTIVE = (10.07, 5.07, 81.12, 47.32)   # visible pixels: x, y, w, h
 GLASS = (1.6, 1.55, 93.3, 54.9)        # raw panel glass: x, y, w, h (position approximate)
 HDR_CX, HDR_CY = 36.9, HAT_H - 4.2     # 40-pin socket centre on the HAT's back
-SOCKET_H = 8.5                # female socket height
+# Measured on the assembled hardware with calipers: the HAT from its glass front to
+# the top of its 40-pin socket ("about"), and the whole stack from the glass to the
+# tips of the Pi's header pins.
+HAT_DEPTH = 16.0
+STACK_DEPTH = 22.4
+SOCKET_H = HAT_DEPTH - PANEL_STACK - HAT_PCB_T   # female socket height: a tall one, ~13.4
 PIN_PLASTIC = 2.5             # plastic spacer of the Pi's male header
 PH_CONN = (27.2, 0.0, 20.5, 6.0, 6.0)  # unused 8-pin connector on the HAT back: x, y, w, h, height
 
 # Raspberry Pi Zero WH, from the official mechanical drawing.
-PI_W, PI_H, PI_T, PI_R = 65.0, 30.0, 1.4, 3.0
+PI_W, PI_H, PI_R = 65.0, 30.0, 3.0
 PI_HOLES = [(3.5, 3.5), (61.5, 3.5), (3.5, 26.5), (61.5, 26.5)]
 PI_HDR = (32.5, 26.5)         # header centre (x from the SD-card end, y from the port edge)
 PI_PWR_X = 54.0               # micro-USB power socket centre along the port edge
 PI_TOP_PARTS = 3.0            # tallest part on top (the micro-USB sockets)
-PI_BOTTOM_PARTS = 1.5         # header solder joints underneath
+PI_T = 1.4
+PI_BOTTOM_PARTS = 2.0         # header pin tails underneath (measured)
 
 # Where the Pi ends up: hanging from the HAT's socket, facing the same way.
 PI_X0 = HDR_CX - PI_HDR[0]
@@ -85,7 +91,7 @@ SCREW_INSET = 1.9         # screw centre sits this far outside the pocket corner
 PILOT_D = 2.0             # M2.5 self-tapping into plastic
 PILOT_DEPTH = 4.0
 CLEAR_D = 2.9
-HEAD_D = 5.6              # screw-head pocket: M2.5 pan head; needs a slim driver (<4.5 mm shaft) or 2 mm hex key
+HEAD_D = 5.6              # screw-head pocket: M2.5 pan head; needs a slim, long driver (<4.5 mm shaft) or hex key
 SCREW_GRIP = 6.5          # back-shell material under the screw head
 SCREW_L = 10.0
 COLUMN_R = 4.5
@@ -97,7 +103,7 @@ PAD_INSET = 0.1           # ...and this far inside the board edge at its furthes
 PAD_GAP = 0.4             # air between pad and HAT; a 1 mm foam square on each pad fills it.
 PAD_MIN_GAP = 0.2         # fit check: the gap may shrink (thicker HAT) but never below this
                           # Never zero: the pads press through the board onto the glass corners.
-REST_R, REST_GAP = 1.5, 1.0   # posts behind the Pi's mounting holes (stay on the 6 mm pad ring); only touch if pushed
+REST_R, REST_GAP = 1.5, 1.5   # posts behind the Pi's mounting holes (stay on the 6 mm pad ring); only touch if pushed
 COG = (-1.0, 15.0, 7.5, 43.0)  # panel driver chip + flex on the glass ledge: x0, y0, x1, y1
 COG_RECESS = 0.8          # bezel relief over it, so the bezel never presses the chip
 CABLE_W = 14.0            # power-cable notch in the bottom wall
@@ -113,21 +119,29 @@ KEY_BOSS_T, KEY_HEAD_T = 5.0, 3.8   # boss depth; head channel depth
 WALL_SCREW_HEAD = (7.5, 2.6)
 WALL_SCREW_UNDER = (2.2, 2.7)
 KEY_PLAY = 0.5                      # head-to-channel play
-FOOT_W, FOOT_L, FOOT_H, FOOT_TILT, FOOT_FIT = 14.0, 48.0, 30.0, 15.0, 0.4
+FOOT_W, FOOT_H, FOOT_TILT, FOOT_FIT = 14.0, 30.0, 15.0, 0.4
+FOOT_FRONT, FOOT_REAR = 10.0, 11.1   # foot length added in front of and behind the slot (the slot tilts, so the wall behind it is 7.8-12.2 mm)
 FOOT_FLOOR = 22.0         # slot floor height at the front: lifts the case so the cable can bend
 FOOT_INBOARD = 8.0        # feet sit this far in from the case ends, clear of the rounded corners
 # Fit-check tolerances, from how the positions were measured.
-PI_TOL, PI_Z_TOL = 0.5, 0.5   # Pi position (socket measured from a photo; socket height)
+PI_TOL, PI_Z_TOL = 0.5, 0.5   # Pi position (socket measured from a photo; depth by calipers)
+# Plausible ranges for derived heights that nobody measured directly. A value outside
+# its range means the measurements above don't fit together: re-measure, don't adjust.
+PLAUSIBLE = {"socket height": (8.0, 15.0),       # 2.54 mm female headers come 8.5-14 mm tall
+             "socket-to-header gap": (-0.3, 1.5),  # header plastic short of the socket top
+             "Pi pin tails": (1.0, 3.0)}
 ACTIVE_TOL = 0.35             # visible-area offsets (Waveshare drawing ~1% off scale)
 HAT_Z_TOL = 0.2               # HAT thickness (PANEL_STACK is an estimate until measured)
 REQ_CLR = 0.1                 # minimum air between any part and the case
 
 # ------------------------------------------------------------ z levels
 SPLIT_Z = FRONT_T + PANEL_STACK + HAT_PCB_T     # HAT PCB back = front/back joint
-PI_TOP_Z = SPLIT_Z + SOCKET_H + PIN_PLASTIC
+PI_TOP_Z = FRONT_T + STACK_DEPTH - PI_BOTTOM_PARTS - PI_T   # from the measured stack
+SEAT_GAP = PI_TOP_Z - PIN_PLASTIC - (SPLIT_Z + SOCKET_H)     # Pi not fully pushed on: ~0.5
 PI_BOT_Z = PI_TOP_Z + PI_T
 BACK_IN_Z = PI_BOT_Z + PI_BOTTOM_PARTS + REAR_CLR
 DEPTH = BACK_IN_Z + BACK_T
+FOOT_L = FOOT_FRONT + DEPTH + FOOT_FIT + FOOT_REAR
 PLUG_Z = PI_TOP_Z - PI_TOP_PARTS / 2           # plug centre
 
 POCKET = (-CLR - FPC_CLR, -CLR, HAT_W + CLR, HAT_H + CLR)
@@ -243,7 +257,7 @@ def foot() -> Manifold:
     slot_w = DEPTH + FOOT_FIT
     block = box(0, 0, 0, FOOT_W, FOOT_L, FOOT_H)
     slot = box(-1, 0, 0, FOOT_W + 1, slot_w, 60).rotate((-FOOT_TILT, 0, 0))
-    return block - slot.translate((0, 10, FOOT_FLOOR))
+    return block - slot.translate((0, FOOT_FRONT, FOOT_FLOOR))
 
 
 # ------------------------------------------------------------ fit check
@@ -251,7 +265,9 @@ def dummies(hat=(0.0, 0.0, 0.0), pi=(0.0, 0.0, 0.0)) -> dict[str, Manifold]:
     """Where the electronics sit in the assembled case. hat = (dx, dy, dz): the
     HAT's slide in its pocket, and dz how much thicker than nominal it is (glass
     front stays on the bezel, so everything behind the board moves back by dz).
-    pi shifts the Pi relative to the HAT: the socket's measured position and height."""
+    pi shifts the Pi relative to the HAT: x, y for the socket position measured from a
+    photo, z for caliper error. The Pi also moves back with hat's dz, which only adds margin
+    (its depth is measured from the glass)."""
     hx, hy, hz = hat
     pcb_z0 = FRONT_T + PANEL_STACK
     gx, gy, gw, gh = GLASS
@@ -321,6 +337,12 @@ def fit_check(parts: dict[str, Manifold]) -> bool:
         if g < REQ_CLR:
             problems[label] = min(g, problems.get(label, g))
 
+    derived = {"socket height": SOCKET_H, "socket-to-header gap": SEAT_GAP,
+               "Pi pin tails": PI_BOTTOM_PARTS}
+    for name, v in derived.items():
+        lo, hi = PLAUSIBLE[name]
+        if not lo <= v <= hi:
+            problems[f"MEASUREMENTS don't fit together: {name} {v:.2f}, expected {lo}-{hi}"] = v
     if not 0 < PAD_MIN_GAP <= PAD_GAP - HAT_Z_TOL + 1e-9:
         problems["FOAM GAP can close: need 0 < PAD_MIN_GAP <= PAD_GAP - HAT_Z_TOL"] = PAD_GAP
     feet, table = placed_feet(), desk()
@@ -436,7 +458,7 @@ def print_pose(parts: dict[str, Manifold]) -> dict[str, Manifold]:
 
 def foot_to_case(m: Manifold, x_right: float) -> Manifold:
     """Move geometry from foot coordinates into case coordinates, case seated in the slot."""
-    m = m.translate((0, -10, -FOOT_FLOOR)).rotate((FOOT_TILT, 0, 0))   # slot-local frame
+    m = m.translate((0, -FOOT_FRONT, -FOOT_FLOOR)).rotate((FOOT_TILT, 0, 0))   # slot-local frame
     # slot (x, y, z) -> case (-x, z, y): slot width runs along the case depth
     t = np.array([[-1, 0, 0, x_right], [0, 0, 1, OUTER[1]], [0, 1, 0, -FOOT_FIT / 2]], float)
     return m.transform(t)
