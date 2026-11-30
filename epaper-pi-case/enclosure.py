@@ -54,11 +54,11 @@ ACTIVE = (10.07, 5.07, 81.12, 47.32)   # visible pixels: x, y, w, h
 GLASS = (1.6, 1.55, 93.3, 54.9)        # raw panel glass: x, y, w, h (position approximate)
 HDR_CX, HDR_CY = 36.9, HAT_H - 4.2     # 40-pin socket centre on the HAT's back
 # Measured on the assembled hardware with calipers: the HAT from its glass front to
-# the top of its 40-pin socket ("about"), and the whole stack from the glass to the
-# tips of the Pi's header pins.
-HAT_DEPTH = 16.0
+# the end of its 40-pin socket, and the whole stack from the glass to the tips of the
+# Pi's header pins. (The Pi itself measures 11.6 mm pin tip to pin tip, which agrees.)
+HAT_DEPTH = 16.7
 STACK_DEPTH = 22.4
-SOCKET_H = HAT_DEPTH - PANEL_STACK - HAT_PCB_T   # female socket height: a tall one, ~13.4
+SOCKET_H = HAT_DEPTH - PANEL_STACK - HAT_PCB_T   # female socket height: a tall one, ~14.1
 PIN_PLASTIC = 2.5             # plastic spacer of the Pi's male header
 PH_CONN = (27.2, 0.0, 20.5, 6.0, 6.0)  # unused 8-pin connector on the HAT back: x, y, w, h, height
 
@@ -137,7 +137,7 @@ REQ_CLR = 0.1                 # minimum air between any part and the case
 # ------------------------------------------------------------ z levels
 SPLIT_Z = FRONT_T + PANEL_STACK + HAT_PCB_T     # HAT PCB back = front/back joint
 PI_TOP_Z = FRONT_T + STACK_DEPTH - PI_BOTTOM_PARTS - PI_T   # from the measured stack
-SEAT_GAP = PI_TOP_Z - PIN_PLASTIC - (SPLIT_Z + SOCKET_H)     # Pi not fully pushed on: ~0.5
+SEAT_GAP = PI_TOP_Z - PIN_PLASTIC - (SPLIT_Z + SOCKET_H)     # ~-0.2: fully seated, within caliper error
 PI_BOT_Z = PI_TOP_Z + PI_T
 BACK_IN_Z = PI_BOT_Z + PI_BOTTOM_PARTS + REAR_CLR
 DEPTH = BACK_IN_Z + BACK_T

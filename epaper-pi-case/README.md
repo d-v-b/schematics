@@ -12,14 +12,14 @@ The model is built around measurements of the assembled screen and Pi:
 
 | Setting in `enclosure.py` | Value | What it is |
 |---|---|---|
-| `HAT_DEPTH` | 16 mm (measured) | glass front to the top of the HAT's 40-pin socket. This HAT has a tall socket, about 13.4 mm. |
+| `HAT_DEPTH` | 16.7 mm (measured) | glass front to the end of the HAT's 40-pin socket. This HAT has a tall socket, about 14.1 mm. |
 | `STACK_DEPTH` | 22.4 mm (measured) | glass front to the tips of the header pins sticking out the back of the Pi |
 | `PI_BOTTOM_PARTS` | 2.0 mm (measured) | how far those pins stick out behind the Pi's board |
 | `PANEL_STACK` | 1.0 mm (**estimate**) | the HAT's thickness at its edge beside the screen, minus 1.6 mm for the circuit board. That makes the edge 2.6 mm, front of the glass to back of the board. |
 
 `PANEL_STACK` is still a guess, because Waveshare doesn't publish it. Check the edge thickness with calipers. If any number is different, change the setting and rebuild. The fit check allows 0.5 mm either way on the Pi's position.
 
-The fit check also works out the heights that weren't measured directly: the socket (about 13.4 mm), and the gap between the socket and the Pi's header (about 0.5 mm, because the Pi isn't pushed fully home). It fails if either is outside a plausible range, or if the pin length is, which catches a mistyped measurement. If that happens, re-measure rather than adjusting the numbers until it passes.
+The fit check also works out the heights that weren't measured directly: the socket (about 14.1 mm), and the gap between the socket and the Pi's header. That gap comes out at −0.2 mm: the Pi is pushed fully home, and the 0.2 mm is caliper error. It fails if either is outside a plausible range, or if the pin length is, which catches a mistyped measurement. If that happens, re-measure rather than adjusting the numbers until it passes.
 
 ## Files
 
