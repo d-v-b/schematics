@@ -1,0 +1,27 @@
+# Dev actions for the e-Paper Pi case: a bezel, back shell and desk feet for a
+# Raspberry Pi Zero WH with a Waveshare 3.7" e-Paper HAT. Run `just` to list them.
+#
+# Run inside the pixi env (`pixi shell`) or via `pixi run <recipe>`.
+# The dimensions are parameters at the top of enclosure.py.
+
+python := env("PYTHON", "python")
+out := "stl"
+
+default:
+    @just --list
+
+# Write front.stl, back.stl and foot.stl and run the fit check
+case:
+    {{python}} enclosure.py --out {{out}}
+
+# Same, and redraw the picture used by the README
+preview:
+    {{python}} enclosure.py --out {{out}} --preview
+
+# Run the fit check as a test
+test:
+    {{python}} -m pytest -q
+
+# Delete rendered output
+clean:
+    rm -rf {{out}}

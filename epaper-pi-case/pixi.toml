@@ -1,0 +1,20 @@
+[workspace]
+name = "epaper-pi-case"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64"]
+
+[dependencies]
+python = ">=3.12"
+numpy = "*"
+matplotlib = "*"
+just = "*"
+pytest = "*"
+
+[pypi-dependencies]
+manifold3d = ">=3.0"   # not on conda-forge
+
+[tasks]
+case = "just case"
+preview = "just preview"
+test = "just test"
+clean = "just clean"
