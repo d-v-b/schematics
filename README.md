@@ -15,3 +15,4 @@ This repository contains models / plans for physical things. Likely stuff I need
 - [`plant-pot-base/`](plant-pot-base/): bases for plant pots whose rim rises and falls in gentle waves: a 7 cm one, and a 15 cm one with a rippled floor that lets water stand under the pot and dry.
 - [`light-diffuser/`](light-diffuser/): a thin tube, open at both ends, that stands over a spherical lamp, its wall rippling in flutes that sway from side to side.
 - [`epaper-pi-case/`](epaper-pi-case/): a case for a Raspberry Pi Zero WH with a Waveshare 3.7" e-Paper HAT, which stands on two feet or hangs on a wall.
+- [`s-clip/`](s-clip/): a small flat S-shaped clip that hangs upright, with a 6 mm and a 3 mm pocket whose tips curl in over what they hold.
