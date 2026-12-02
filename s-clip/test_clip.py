@@ -6,12 +6,14 @@ One test covers combinations of dimensions; the rest each cover one error.
 """
 
 import math
+from dataclasses import replace
 
 import pytest
-from build123d import Circle, Line, Pos, Rectangle, Rot, Vertex
+from build123d import Box, Circle, Line, Pos, Rectangle, Rot, Vertex
 
 from clip import ClipParams, clip, plate, profile
 from conftest import assert_printable
+from coupons import COUPONS, coupon_plate
 
 TOL = 1e-3
 
@@ -121,6 +123,44 @@ def test_rejects_curl_out_of_range(curl_deg):
 def test_rejects_closed_throat(large_d, small_d):
     with pytest.raises(ValueError, match="closes its pocket"):
         ClipParams(large_d, small_d, curl_deg=80).validate()
+
+
+def test_coupons():
+    """Each coupon is the clip it names, unchanged but for one engraved tag on
+    the closed side, and they all fit on the bed without touching."""
+    placed = coupon_plate(COUPONS)
+    solids = placed.solids()
+    assert len(solids) == len(COUPONS) == len({p.label for p in COUPONS})
+    assert all(a.distance_to(b) > 3 for i, a in enumerate(solids) for b in solids[:i])
+    size = placed.bounding_box().size
+    assert max(size.X, size.Y) < 256
+    for p in COUPONS:
+        assert p.label == f"d{p.large_d:.1f} c{p.curl_deg:g} f{p.flare_deg:g}"
+        plain, tagged = clip(replace(p, label="")), clip(p)
+        assert tagged.is_valid() and len(tagged.solids()) == 1
+        assert_printable(tagged)
+        assert (plain - tagged).volume == pytest.approx(0, abs=TOL)
+        added = tagged - plain
+        # outside the large pocket's closed side, clear of both hooks
+        assert added.bounding_box().max.X <= -p.large_r - p.wall / 2 + TOL
+        # held only by a neck 1.2 wide and 2 long
+        side = -p.large_r - p.wall / 2
+        for x in (side - 0.1, side - 1.9):
+            cut = added & Pos(x, 0, p.height / 2) * Box(0.1, 100, p.height)
+            assert cut.bounding_box().size.Y == pytest.approx(1.2, abs=TOL)
+        # engraved in the top face only
+        floors = {round(f.center().Z, 3) for f in tagged.faces() if abs(f.normal_at().Z) > 0.99}
+        assert floors == {0.0, p.height - p.label_depth, p.height}
+
+
+def test_rejects_non_positive_label_size():
+    with pytest.raises(ValueError, match="label_size"):
+        ClipParams(label="x", label_size=0).validate()
+
+
+def test_rejects_label_too_deep():
+    with pytest.raises(ValueError, match="label_depth"):
+        ClipParams(label="x", label_depth=2.0).validate()
 
 
 def test_rejects_tight_flare_bend():

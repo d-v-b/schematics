@@ -46,11 +46,29 @@ borderline in PLA.
 The default flare nearly reaches the outside of the arm, and is refused past it.
 With a smaller `--curl_deg` or `--large_d`, reduce `--flare_deg` too.
 
+## Coupons
+
+`pixi run coupons` lays out six test clips on one plate, `stl/coupons.stl`. Each
+is a whole clip, since the part is only 2 mm thick, with its parameters engraved
+on a tag that snips off.
+
+| tag | pocket for the bar | curl | flare | bar pocket throat | string pocket throat |
+|---|---|---|---|---|---|
+| `d6.0 c35 f50` | 6.0 mm | 35° | 50° | 5.28 mm | 2.55 mm |
+| `d6.0 c45 f60` (the default) | 6.0 mm | 45° | 60° | 4.83 mm | 2.27 mm |
+| `d6.0 c55 f60` | 6.0 mm | 55° | 60° | 4.29 mm | 1.93 mm |
+| `d6.3 c35 f50` | 6.3 mm | 35° | 50° | 5.55 mm | 2.55 mm |
+| `d6.3 c45 f60` | 6.3 mm | 45° | 60° | 5.08 mm | 2.27 mm |
+| `d6.3 c55 f60` | 6.3 mm | 55° | 60° | 4.53 mm | 1.93 mm |
+
+The 35° curl takes a 50° flare because 60° would stick out past the arm.
+
 ## Use
 
 ```
 pixi run clip                                  # stl/s_clip_d6-3_w2_h2_a2_c45_f60r2_m0.3.stl
 pixi run plate                                 # ten of them, stl/..._x10.stl
+pixi run coupons                               # six tagged test clips, stl/coupons.stl
 pixi run render out.stl --curl_deg 50 --count 6
 pixi run test
 ```

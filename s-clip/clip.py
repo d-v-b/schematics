@@ -38,12 +38,14 @@ from build123d import (
     CenterArc,
     Circle,
     Compound,
+    FontStyle,
     Line,
     Part,
     Pos,
     Rectangle,
     Rot,
     Sketch,
+    Text,
     export_stl,
     extrude,
     make_face,
@@ -72,6 +74,11 @@ class ClipParams:
     flare_r: float = 2.0
     # How much wider than its pocket each mouth is.
     clearance: float = 0.3
+    # ID for a coupon, one line per word, engraved in a tag that hangs off the
+    # closed side of the large pocket by a neck narrow enough to snip.
+    label: str = ""
+    label_size: float = 3.5
+    label_depth: float = 0.6
 
     # ----- derived -----
     @property
@@ -150,6 +157,10 @@ class ClipParams:
             raise ValueError("a curled tip closes its pocket: reduce curl_deg or thin the wall")
         if self.flare_r <= self.wall / 2:
             raise ValueError("flare_r must be more than half the wall")
+        if self.label and self.label_size <= 0:
+            raise ValueError("label_size must be positive")
+        if self.label and not 0 < self.label_depth < self.height:
+            raise ValueError("label_depth must be positive and less than height")
         if not 0 <= self.flare_deg < 90:
             raise ValueError("flare_deg must be at least 0 and under 90")
         _, x, _ = self.arm(self.large_r, True)
@@ -220,8 +231,31 @@ def profile(p: ClipParams) -> Sketch:
     return Sketch(list((Rot(0, 0, -90) * s).faces()))
 
 
+def _tagged(p: ClipParams, body: Part) -> Part:
+    """The clip with its ID tag, on the outside of the large pocket's straight
+    closed side, where it does not touch the arm."""
+    neck_l, neck_w, margin, pitch = 2.0, 1.2, 1.5, p.label_size * 1.15
+    words = p.label.split()
+    rows = [Text(w, font_size=p.label_size, font_style=FontStyle.BOLD) for w in words]
+    w = max(t.bounding_box().size.X for t in rows) + 2 * margin
+    h = pitch * len(rows) + 2 * margin
+    side = -p.large_r - p.wall / 2
+    mid = p.large_r + p.large_straight / 2
+    x = side - neck_l - w / 2
+    tag = Pos(x, mid) * Rectangle(w, h)
+    # the neck runs into the wall and the tag so that it fuses with both
+    neck = Pos(side - neck_l / 2, mid) * Rectangle(neck_l + p.wall, neck_w)
+    body = body + extrude(Sketch(list((tag + neck).faces())), amount=p.height, dir=(0, 0, 1))
+    for i, t in enumerate(rows):
+        y = mid + pitch * ((len(rows) - 1) / 2 - i)
+        c = t.bounding_box().center()
+        body = body - Pos(x - c.X, y - c.Y, p.height) * extrude(t, amount=-p.label_depth)
+    return body
+
+
 def clip(p: ClipParams) -> Part:
-    return extrude(profile(p), amount=p.height, dir=(0, 0, 1))
+    body = extrude(profile(p), amount=p.height, dir=(0, 0, 1))
+    return _tagged(p, body) if p.label.split() else body
 
 
 def plate(p: ClipParams, count: int, spacing: float = 4.0) -> Part | Compound:

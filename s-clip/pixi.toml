@@ -12,6 +12,7 @@ pytest = "*"
 [tasks]
 clip = "just clip"
 plate = "just plate"
+coupons = "just coupons"
 render = "just render"
 preview = "just preview"
 test = "just test"

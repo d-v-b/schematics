@@ -35,6 +35,10 @@ clip:
 plate:
     just render "{{out}}/{{name}}_x{{count}}.stl" {{args}} --count {{count}}
 
+# Render one plate of test clips: the bar pocket's width x how far the tips curl, each with its ID on a snip-off tag
+coupons:
+    {{python}} coupons.py -o "{{out}}/coupons.stl"
+
 # Regenerate the drawing used by the README
 preview:
     just render profile.svg {{args}}
