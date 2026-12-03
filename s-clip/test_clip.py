@@ -19,7 +19,8 @@ TOL = 1e-3
 
 
 @pytest.mark.parametrize("large_d,small_d,wall,height,aspect,curl_deg,flare_deg,flare_r,clearance,count", [
-    (6.0, 3.0, 2.0, 2.0, 2.0, 45.0, 60.0, 2.0, 0.3, 1),    # the default
+    (6.3, 3.0, 2.0, 2.0, 2.0, 35.0, 50.0, 2.0, 0.3, 1),    # the default
+    (6.0, 3.0, 2.0, 2.0, 2.0, 45.0, 60.0, 2.0, 0.3, 1),    # tighter
     (6.0, 3.0, 2.0, 2.0, 2.0, 45.0, 60.0, 2.0, 0.3, 10),   # a plate of them
     (6.0, 3.0, 2.0, 2.0, 3.0, 45.0, 60.0, 2.0, 0.3, 1),    # deep: straight arms before the curl
     (10.0, 4.0, 1.5, 3.0, 1.0, 60.0, 45.0, 1.5, 0.0, 2),   # the curl alone sets the depth

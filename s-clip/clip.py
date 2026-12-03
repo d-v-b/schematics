@@ -24,7 +24,7 @@ axis on Y, large pocket up, and is extruded ``height`` up Z. Print it flat, as
 drawn.
 
 Usage:
-    python clip.py -o clip.stl [--large_d 6] [--small_d 3] [--aspect 2] [--wall 2] [--count 10]
+    python clip.py -o clip.stl [--large_d 6.3] [--small_d 3] [--aspect 2] [--wall 2] [--count 10]
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ class ClipParams:
 
     # Inner widths of the two pockets: the diameters of their
     # rounded ends, across the long axis.
-    large_d: float = 6.0
+    large_d: float = 6.3
     small_d: float = 3.0
     # Width of the stroke, in the plane of the S.
     wall: float = 2.0
@@ -67,10 +67,10 @@ class ClipParams:
     # Least depth of each pocket over its width, inside, along the long axis.
     aspect: float = 2.0
     # How far each arm's end turns in towards the pocket's middle.
-    curl_deg: float = 45.0
+    curl_deg: float = 35.0
     # How far the large pocket's tip turns out again, from the long axis, and
     # the centreline radius of that bend. 0 degrees leaves the tip unflared.
-    flare_deg: float = 60.0
+    flare_deg: float = 50.0
     flare_r: float = 2.0
     # How much wider than its pocket each mouth is.
     clearance: float = 0.3

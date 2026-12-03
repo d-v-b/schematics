@@ -6,13 +6,13 @@
 python := env("PYTHON", "python")
 out := "stl"
 
-large_d := "6"      # inner width of the large pocket, mm
+large_d := "6.3"    # inner width of the large pocket, mm
 small_d := "3"      # inner width of the small pocket, mm
 wall := "2"         # width of the stroke, mm
 height := "2"       # extruded height, mm
 aspect := "2"       # least depth of each pocket over its width
-curl_deg := "45"    # how far each tip curls in, degrees
-flare_deg := "60"   # how far the large tip turns out again, degrees; 0 for none
+curl_deg := "35"    # how far each tip curls in, degrees
+flare_deg := "50"   # how far the large tip turns out again, degrees; 0 for none
 flare_r := "2"      # centreline radius of that bend, mm
 clearance := "0.3"  # how much wider than its pocket each mouth is, mm
 count := "10"       # clips on the plate
